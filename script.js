@@ -21,6 +21,7 @@ const currentNumEl = document.getElementById('currentNum');
 const progressEl = document.getElementById('progress');
 const totalEl = document.getElementById('total');
 const resetBtn = document.getElementById('resetBtn');
+const eyeModeBtn = document.getElementById('eyeModeBtn');
 const winModal = document.getElementById('winModal');
 
 // 初始化游戏
@@ -405,8 +406,15 @@ function resetGame() {
     startGame();
 }
 
+// 切换护眼模式
+function toggleEyeMode() {
+    document.body.classList.toggle('eye-mode');
+    eyeModeBtn.classList.toggle('active');
+}
+
 // 事件监听
 resetBtn.addEventListener('click', resetGame);
+eyeModeBtn.addEventListener('click', toggleEyeMode);
 
 // 页面加载时自动开始游戏
 window.addEventListener('DOMContentLoaded', startGame);

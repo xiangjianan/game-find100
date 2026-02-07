@@ -64,6 +64,30 @@ h1 {
     background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
 }
 
+.timer {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #FF6B6B;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.timer.warning {
+    color: #FFA500;
+    animation: pulse 0.5s ease infinite;
+}
+
+.timer.danger {
+    color: #FF0000;
+    animation: pulse 0.3s ease infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
 .current-number {
     font-size: 1.5em;
     font-weight: bold;

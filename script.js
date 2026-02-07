@@ -1,7 +1,9 @@
 // 游戏配置
 const CONFIG = {
     totalNumbers: 100,     // 总共需要点击的数字数量
-    numLines: 8            // 切割线条数
+    numLines: 8,           // 切割线条数
+    initialTime: 5.0,      // 初始倒计时时间（秒）
+    timeBonus: 5.0         // 每次正确点击增加的时间（秒）
 };
 
 // 游戏状态
@@ -12,7 +14,9 @@ let gameState = {
     isPlaying: false,
     startTime: null,
     clickCount: 0,
-    errorCount: 0
+    errorCount: 0,
+    timeLeft: 5.0,         // 剩余时间（秒）
+    timerInterval: null    // 倒计时定时器
 };
 
 // DOM元素
@@ -20,9 +24,11 @@ const gameSvg = document.getElementById('gameSvg');
 const currentNumEl = document.getElementById('currentNum');
 const progressEl = document.getElementById('progress');
 const totalEl = document.getElementById('total');
+const timerEl = document.getElementById('timer');
 const resetBtn = document.getElementById('resetBtn');
 const eyeModeBtn = document.getElementById('eyeModeBtn');
 const winModal = document.getElementById('winModal');
+const loseModal = document.getElementById('loseModal');
 
 // 初始化游戏
 function initGame() {
@@ -33,13 +39,18 @@ function initGame() {
         isPlaying: false,
         startTime: null,
         clickCount: 0,
-        errorCount: 0
+        errorCount: 0,
+        timeLeft: CONFIG.initialTime,
+        timerInterval: null
     };
     
     currentNumEl.textContent = '1';
     progressEl.textContent = '0';
     totalEl.textContent = CONFIG.totalNumbers;
+    timerEl.textContent = CONFIG.initialTime.toFixed(1);
+    timerEl.classList.remove('warning', 'danger');
     winModal.classList.remove('show');
+    loseModal.classList.remove('show');
     
     gameSvg.innerHTML = '';
 }
@@ -324,6 +335,11 @@ function handlePolygonClick(number, element) {
         gameState.clickedNumbers.push(number);
         gameState.currentNumber++;
         
+        // 增加时间
+        gameState.timeLeft += CONFIG.timeBonus;
+        timerEl.textContent = gameState.timeLeft.toFixed(1);
+        timerEl.classList.remove('warning', 'danger');
+        
         currentNumEl.textContent = gameState.currentNumber;
         progressEl.textContent = gameState.clickedNumbers.length;
         
@@ -342,7 +358,36 @@ function handlePolygonClick(number, element) {
 }
 
 // 开始游戏
+// 更新倒计时
+function updateTimer() {
+    gameState.timeLeft -= 0.1;
+    
+    // 更新显示
+    timerEl.textContent = gameState.timeLeft.toFixed(1);
+    
+    // 更新样式
+    timerEl.classList.remove('warning', 'danger');
+    if (gameState.timeLeft <= 2.0) {
+        timerEl.classList.add('danger');
+    } else if (gameState.timeLeft <= 3.0) {
+        timerEl.classList.add('warning');
+    }
+    
+    // 检查时间是否用完
+    if (gameState.timeLeft <= 0) {
+        clearInterval(gameState.timerInterval);
+        gameState.timerInterval = null;
+        endGame(false);
+    }
+}
+
 function startGame() {
+    // 清除旧的定时器
+    if (gameState.timerInterval) {
+        clearInterval(gameState.timerInterval);
+        gameState.timerInterval = null;
+    }
+    
     initGame();
     gameState.isPlaying = true;
     gameState.startTime = Date.now();
@@ -362,6 +407,9 @@ function startGame() {
     gameState.polygons = gameState.polygons.slice(0, CONFIG.totalNumbers);
     
     renderPolygons();
+    
+    // 启动倒计时
+    gameState.timerInterval = setInterval(updateTimer, 100);
 }
 
 // 智商评估函数
@@ -383,6 +431,11 @@ function getIQRank(timeInSeconds) {
 function endGame(won) {
     gameState.isPlaying = false;
     
+    // 停止倒计时
+    if (gameState.timerInterval) {
+        clearInterval(gameState.timerInterval);
+    }
+    
     if (won) {
         const endTime = Date.now();
         const totalTime = Math.floor((endTime - gameState.startTime) / 1000);
@@ -397,6 +450,18 @@ function endGame(won) {
         
         setTimeout(() => {
             winModal.classList.add('show');
+        }, 500);
+    } else {
+        // 游戏失败
+        const endTime = Date.now();
+        const totalTime = Math.floor((endTime - gameState.startTime) / 1000);
+        
+        document.getElementById('loseProgress').textContent = gameState.clickedNumbers.length;
+        document.getElementById('loseTotal').textContent = CONFIG.totalNumbers;
+        document.getElementById('loseTime').textContent = totalTime;
+        
+        setTimeout(() => {
+            loseModal.classList.add('show');
         }, 500);
     }
 }

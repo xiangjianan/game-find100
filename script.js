@@ -124,7 +124,7 @@ function lineIntersection(line1, line2) {
     return null;
 }
 
-// 使用Voronoi图算法生成多边形区域
+// 使用改进的Voronoi图算法生成多边形区域
 function generatePolygons(width, height) {
     const polygons = [];
     
@@ -137,11 +137,11 @@ function generatePolygons(width, height) {
         });
     }
     
-    // 简化的Voronoi图生成
-    // 使用网格采样方法为每个点分配区域
-    const gridSize = 3;
+    // 使用网格方法为每个点分配区域
+    const gridSize = 4;
     const grid = [];
     
+    // 确保覆盖整个区域，包括边界
     for (let x = 0; x <= width; x += gridSize) {
         for (let y = 0; y <= height; y += gridSize) {
             let minDist = Infinity;
@@ -149,7 +149,7 @@ function generatePolygons(width, height) {
             
             for (let i = 0; i < points.length; i++) {
                 const dist = Math.sqrt(
-                    Math.pow(x - points[i].x, 2) +
+                    Math.pow(x - points[i].x, 2) + 
                     Math.pow(y - points[i].y, 2)
                 );
                 if (dist < minDist) {
@@ -162,40 +162,14 @@ function generatePolygons(width, height) {
         }
     }
     
-    // 确保边界点也被分配
-    const boundaryPoints = [
-        { x: 0, y: 0 },
-        { x: width, y: 0 },
-        { x: 0, y: height },
-        { x: width, y: height }
-    ];
-    
-    for (const bp of boundaryPoints) {
-        let minDist = Infinity;
-        let nearestPoint = 0;
-        
-        for (let i = 0; i < points.length; i++) {
-            const dist = Math.sqrt(
-                Math.pow(bp.x - points[i].x, 2) +
-                Math.pow(bp.y - points[i].y, 2)
-            );
-            if (dist < minDist) {
-                minDist = dist;
-                nearestPoint = i;
-            }
-        }
-        
-        grid.push({ x: bp.x, y: bp.y, region: nearestPoint });
-    }
-    
     // 为每个区域生成多边形
     for (let i = 0; i < points.length; i++) {
         const regionPoints = grid.filter(p => p.region === i);
         
         if (regionPoints.length === 0) continue;
         
-        // 计算凸包作为多边形
-        const hull = convexHull(regionPoints);
+        // 使用改进的凸包算法
+        const hull = improvedConvexHull(regionPoints);
         
         if (hull.length >= 3) {
             // 计算多边形中心
@@ -215,46 +189,49 @@ function generatePolygons(width, height) {
     return polygons;
 }
 
-// 凸包算法 (Graham扫描)
-function convexHull(points) {
+// 改进的凸包算法
+function improvedConvexHull(points) {
     if (points.length < 3) return points;
     
-    // 找到最下方的点（y最小，如果相同则x最小）
-    let start = points[0];
-    for (let i = 1; i < points.length; i++) {
-        if (points[i].y < start.y || 
-            (points[i].y === start.y && points[i].x < start.x)) {
-            start = points[i];
-        }
-    }
+    // 按x坐标排序
+    const sorted = [...points].sort((a, b) => a.x - b.x || a.y - b.y);
     
-    // 按极角排序
-    const sorted = points.filter(p => p !== start).sort((a, b) => {
-        const angleA = Math.atan2(a.y - start.y, a.x - start.x);
-        const angleB = Math.atan2(b.y - start.y, b.x - start.x);
-        if (angleA === angleB) {
-            const distA = Math.pow(a.x - start.x, 2) + Math.pow(a.y - start.y, 2);
-            const distB = Math.pow(b.x - start.x, 2) + Math.pow(b.y - start.y, 2);
-            return distA - distB;
-        }
-        return angleA - angleB;
-    });
+    // 使用Monotone Chain算法
+    const upper = [];
+    const lower = [];
     
-    // Graham扫描
-    const hull = [start];
-    for (const point of sorted) {
-        while (hull.length > 1) {
-            const top = hull[hull.length - 1];
-            const second = hull[hull.length - 2];
-            const cross = (top.x - second.x) * (point.y - second.y) - 
-                          (top.y - second.y) * (point.x - second.x);
+    for (const p of sorted) {
+        // 下凸包
+        while (lower.length >= 2) {
+            const a = lower[lower.length - 2];
+            const b = lower[lower.length - 1];
+            const cross = (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x);
             if (cross <= 0) {
-                hull.pop();
+                lower.pop();
             } else {
                 break;
             }
         }
-        hull.push(point);
+        lower.push(p);
+        
+        // 上凸包
+        while (upper.length >= 2) {
+            const a = upper[upper.length - 2];
+            const b = upper[upper.length - 1];
+            const cross = (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x);
+            if (cross >= 0) {
+                upper.pop();
+            } else {
+                break;
+            }
+        }
+        upper.push(p);
+    }
+    
+    // 合并上凸包和下凸包
+    const hull = [...lower];
+    for (let i = upper.length - 2; i >= 0; i--) {
+        hull.push(upper[i]);
     }
     
     return hull;

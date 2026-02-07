@@ -232,7 +232,6 @@
         </div>
 
         <div class="controls">
-            <button class="btn-start" id="startBtn">开始游戏</button>
             <button class="btn-reset" id="resetBtn">重新开始</button>
         </div>
 
@@ -277,7 +276,6 @@
         const currentNumEl = document.getElementById('currentNum');
         const progressEl = document.getElementById('progress');
         const totalEl = document.getElementById('total');
-        const startBtn = document.getElementById('startBtn');
         const resetBtn = document.getElementById('resetBtn');
         const winModal = document.getElementById('winModal');
 
@@ -606,12 +604,14 @@
 
         // 重置游戏
         function resetGame() {
-            initGame();
+            startGame();
         }
 
         // 事件监听
-        startBtn.addEventListener('click', startGame);
         resetBtn.addEventListener('click', resetGame);
+
+        // 页面加载时自动开始游戏
+        window.addEventListener('DOMContentLoaded', startGame);
 
         // 窗口大小改变时重新渲染
         window.addEventListener('resize', () => {

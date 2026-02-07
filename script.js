@@ -357,6 +357,28 @@ function handlePolygonClick(number, element) {
         setTimeout(() => {
             element.classList.remove('shake');
         }, 500);
+        
+        // 扣除时间
+        gameState.timeLeft -= CONFIG.timeBonus;
+        if (gameState.timeLeft < 0) {
+            gameState.timeLeft = 0;
+        }
+        timerEl.textContent = gameState.timeLeft.toFixed(1);
+        
+        // 退一个选中的图形
+        if (gameState.clickedNumbers.length > 0) {
+            const lastNumber = gameState.clickedNumbers.pop();
+            gameState.currentNumber--;
+            
+            // 移除最后一个选中图形的样式
+            const lastElement = document.querySelector(`.polygon[data-number="${lastNumber}"]`);
+            if (lastElement) {
+                lastElement.classList.remove('clicked');
+            }
+            
+            currentNumEl.textContent = gameState.currentNumber;
+            progressEl.textContent = gameState.clickedNumbers.length;
+        }
     }
 }
 

@@ -360,16 +360,5 @@ resetBtn.addEventListener('click', resetGame);
 // 页面加载时自动开始游戏
 window.addEventListener('DOMContentLoaded', startGame);
 
-// 窗口大小改变时重新渲染
-window.addEventListener('resize', () => {
-    if (gameState.isPlaying) {
-        const width = gameSvg.clientWidth;
-        const height = gameSvg.clientHeight;
-        gameState.polygons = generatePolygons(width, height);
-        gameState.polygons = gameState.polygons.slice(0, CONFIG.totalNumbers);
-        renderPolygons();
-    }
-});
-
 // 初始化
 initGame();

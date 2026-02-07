@@ -363,6 +363,21 @@ function startGame() {
     renderPolygons();
 }
 
+// 智商评估函数
+function getIQRank(timeInSeconds) {
+    if (timeInSeconds <= 300) {
+        return { level: '智商超绝', color: '#FFD700', icon: '👑' };
+    } else if (timeInSeconds <= 600) {
+        return { level: '智商优秀', color: '#FFA500', icon: '🌟' };
+    } else if (timeInSeconds <= 900) {
+        return { level: '智商良好', color: '#4CAF50', icon: '👍' };
+    } else if (timeInSeconds <= 1200) {
+        return { level: '智商普通', color: '#2196F3', icon: '😊' };
+    } else {
+        return { level: '智商一般', color: '#9E9E9E', icon: '🙂' };
+    }
+}
+
 // 结束游戏
 function endGame(won) {
     gameState.isPlaying = false;
@@ -370,10 +385,14 @@ function endGame(won) {
     if (won) {
         const endTime = Date.now();
         const totalTime = Math.floor((endTime - gameState.startTime) / 1000);
+        const iqRank = getIQRank(totalTime);
         
         document.getElementById('finalTime').textContent = totalTime;
         document.getElementById('finalClicks').textContent = gameState.clickCount;
         document.getElementById('finalErrors').textContent = gameState.errorCount;
+        document.getElementById('iqLevel').textContent = iqRank.level;
+        document.getElementById('iqIcon').textContent = iqRank.icon;
+        document.getElementById('iqLevel').style.color = iqRank.color;
         
         setTimeout(() => {
             winModal.classList.add('show');

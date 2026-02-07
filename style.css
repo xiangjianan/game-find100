@@ -190,8 +190,35 @@ button {
 
 .modal h2 {
     color: #667eea;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
     font-size: 2em;
+}
+
+.iq-rank {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 15px;
+    animation: modalPop 0.5s ease 0.2s backwards;
+}
+
+.iq-icon {
+    font-size: 2.5em;
+    animation: bounce 1s ease infinite;
+}
+
+.iq-level {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
 }
 
 .modal p {

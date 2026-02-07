@@ -19,7 +19,7 @@ body {
     background: white;
     border-radius: 20px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-    padding: 30px;
+    padding: 20px;
     max-width: 1500px;
     width: 100%;
 }
@@ -144,15 +144,67 @@ h1 {
 .game-area {
     position: relative;
     width: 100%;
-    max-width: 100vh;
-    max-height: calc(100vh * 10 / 16);
+    max-width: 100vw;
+    max-height: calc(100vh - 200px);
     background: #e0e0e0;
     border-radius: 15px;
     border: 3px solid #ddd;
     overflow: hidden;
-    aspect-ratio: 16 / 10;
     margin: 0 auto;
     transition: background 0.5s ease, border-color 0.5s ease;
+}
+
+/* 移动端适配 */
+@media (orientation: landscape) {
+    .game-area {
+        aspect-ratio: 16 / 10;
+    }
+}
+
+@media (orientation: portrait) {
+    .game-area {
+        aspect-ratio: 10 / 16;
+    }
+}
+
+@media (max-width: 768px) {
+    .game-container {
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 1.5em;
+    }
+    
+    .game-info {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .current-number,
+    .score,
+    .timer {
+        font-size: 1em;
+    }
+    
+    .btn-eye {
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+    
+    .btn-start-large {
+        padding: 15px 40px;
+        font-size: 1.4em;
+    }
+    
+    .controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .btn-reset {
+        width: 100%;
+    }
 }
 
 /* 护眼模式 */

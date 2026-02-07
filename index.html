@@ -91,10 +91,10 @@
         }
 
         .polygon-text {
-            font-size: 24px;
+            font-size: 14px;
             font-weight: bold;
             fill: white;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
             pointer-events: none;
             user-select: none;
         }
@@ -263,15 +263,38 @@
     <script>
         // 游戏配置
         const CONFIG = {
-            totalNumbers: 15,      // 总共需要点击的数字数量
-            numLines: 8,           // 切割线条数
-            colors: [
-                '#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', 
-                '#FFEAA7', '#DDA0DD', '#98D8C8', '#F7DC6F',
-                '#BB8FCE', '#85C1E9', '#F8B500', '#00CED1',
-                '#FF7F50', '#9370DB', '#3CB371'
-            ]
+            totalNumbers: 100,     // 总共需要点击的数字数量
+            numLines: 20,          // 切割线条数
+            colors: generateColors(100)
         };
+
+        // 生成100种不同的颜色
+        function generateColors(count) {
+            const colors = [];
+            const baseHues = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
+            
+            for (let i = 0; i < count; i++) {
+                const hue = (i * 360 / count) % 360;
+                const saturation = 60 + Math.random() * 30; // 60-90%
+                const lightness = 45 + Math.random() * 20;  // 45-65%
+                colors.push(hslToHex(hue, saturation, lightness));
+            }
+            
+            return colors;
+        }
+
+        // HSL转Hex
+        function hslToHex(h, s, l) {
+            s /= 100;
+            l /= 100;
+            const a = s * Math.min(l, 1 - l);
+            const f = n => {
+                const k = (n + h / 30) % 12;
+                const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+                return Math.round(255 * color).toString(16).padStart(2, '0');
+            };
+            return `#${f(0)}${f(8)}${f(4)}`;
+        }
 
         // 游戏状态
         let gameState = {
@@ -412,7 +435,7 @@
             
             // 简化的Voronoi图生成
             // 使用网格采样方法为每个点分配区域
-            const gridSize = 5;
+            const gridSize = 2;
             const grid = [];
             
             for (let x = 0; x <= width; x += gridSize) {

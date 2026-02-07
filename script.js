@@ -1,7 +1,7 @@
 // 游戏配置
 const CONFIG = {
     totalNumbers: 100,     // 总共需要点击的数字数量
-    numLines: 20           // 切割线条数
+    numLines: 8            // 切割线条数
 };
 
 // 游戏状态
@@ -139,7 +139,7 @@ function generatePolygons(width, height) {
     
     // 简化的Voronoi图生成
     // 使用网格采样方法为每个点分配区域
-    const gridSize = 2;
+    const gridSize = 5;
     const grid = [];
     
     for (let x = 0; x <= width; x += gridSize) {

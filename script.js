@@ -139,7 +139,7 @@ function generatePolygons(width, height) {
     
     // 简化的Voronoi图生成
     // 使用网格采样方法为每个点分配区域
-    const gridSize = 5;
+    const gridSize = 3;
     const grid = [];
     
     for (let x = 0; x <= width; x += gridSize) {
@@ -149,7 +149,7 @@ function generatePolygons(width, height) {
             
             for (let i = 0; i < points.length; i++) {
                 const dist = Math.sqrt(
-                    Math.pow(x - points[i].x, 2) + 
+                    Math.pow(x - points[i].x, 2) +
                     Math.pow(y - points[i].y, 2)
                 );
                 if (dist < minDist) {
@@ -160,6 +160,32 @@ function generatePolygons(width, height) {
             
             grid.push({ x, y, region: nearestPoint });
         }
+    }
+    
+    // 确保边界点也被分配
+    const boundaryPoints = [
+        { x: 0, y: 0 },
+        { x: width, y: 0 },
+        { x: 0, y: height },
+        { x: width, y: height }
+    ];
+    
+    for (const bp of boundaryPoints) {
+        let minDist = Infinity;
+        let nearestPoint = 0;
+        
+        for (let i = 0; i < points.length; i++) {
+            const dist = Math.sqrt(
+                Math.pow(bp.x - points[i].x, 2) +
+                Math.pow(bp.y - points[i].y, 2)
+            );
+            if (dist < minDist) {
+                minDist = dist;
+                nearestPoint = i;
+            }
+        }
+        
+        grid.push({ x: bp.x, y: bp.y, region: nearestPoint });
     }
     
     // 为每个区域生成多边形

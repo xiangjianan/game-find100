@@ -91,6 +91,16 @@
             pointer-events: none;
         }
 
+        .polygon.shake {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
         .polygon-text {
             font-size: 14px;
             font-weight: bold;
@@ -142,26 +152,7 @@
         }
 
         .message {
-            text-align: center;
-            margin-top: 20px;
-            font-size: 1.2em;
-            padding: 15px;
-            border-radius: 10px;
             display: none;
-        }
-
-        .message.success {
-            display: block;
-            background: #d4edda;
-            color: #155724;
-            border: 2px solid #c3e6cb;
-        }
-
-        .message.error {
-            display: block;
-            background: #f8d7da;
-            color: #721c24;
-            border: 2px solid #f5c6cb;
         }
 
         .instructions {
@@ -245,8 +236,6 @@
             <button class="btn-reset" id="resetBtn">重新开始</button>
         </div>
 
-        <div class="message" id="message"></div>
-
         <div class="instructions">
             💡 游戏规则：按数字顺序（1, 2, 3...）点击矩形被切割后形成的各个区域，全部点击即可通关！
         </div>
@@ -288,7 +277,6 @@
         const currentNumEl = document.getElementById('currentNum');
         const progressEl = document.getElementById('progress');
         const totalEl = document.getElementById('total');
-        const messageEl = document.getElementById('message');
         const startBtn = document.getElementById('startBtn');
         const resetBtn = document.getElementById('resetBtn');
         const winModal = document.getElementById('winModal');
@@ -308,8 +296,6 @@
             currentNumEl.textContent = '1';
             progressEl.textContent = '0';
             totalEl.textContent = CONFIG.totalNumbers;
-            messageEl.className = 'message';
-            messageEl.style.display = 'none';
             winModal.classList.remove('show');
             
             gameSvg.innerHTML = '';
@@ -545,7 +531,6 @@
         // 处理多边形点击
         function handlePolygonClick(number, element) {
             if (!gameState.isPlaying) {
-                showMessage('请先点击"开始游戏"！', 'error');
                 return;
             }
             
@@ -571,20 +556,10 @@
             } else {
                 // 错误点击
                 gameState.errorCount++;
-                showMessage(`请按顺序点击！当前应该点击 ${gameState.currentNumber}`, 'error');
-            }
-        }
-
-        // 显示消息
-        function showMessage(text, type) {
-            messageEl.textContent = text;
-            messageEl.className = `message ${type}`;
-            messageEl.style.display = 'block';
-            
-            if (type === 'success') {
+                element.classList.add('shake');
                 setTimeout(() => {
-                    messageEl.style.display = 'none';
-                }, 2000);
+                    element.classList.remove('shake');
+                }, 500);
             }
         }
 
@@ -609,7 +584,6 @@
             gameState.polygons = gameState.polygons.slice(0, CONFIG.totalNumbers);
             
             renderPolygons();
-            showMessage('游戏开始！请按顺序点击数字 1 到 ' + CONFIG.totalNumbers, 'success');
         }
 
         // 结束游戏

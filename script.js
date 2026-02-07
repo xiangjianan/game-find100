@@ -25,6 +25,8 @@ const currentNumEl = document.getElementById('currentNum');
 const progressEl = document.getElementById('progress');
 const totalEl = document.getElementById('total');
 const timerEl = document.getElementById('timer');
+const startBtn = document.getElementById('startBtn');
+const startOverlay = document.getElementById('startOverlay');
 const resetBtn = document.getElementById('resetBtn');
 const eyeModeBtn = document.getElementById('eyeModeBtn');
 const winModal = document.getElementById('winModal');
@@ -51,6 +53,7 @@ function initGame() {
     timerEl.classList.remove('warning', 'danger');
     winModal.classList.remove('show');
     loseModal.classList.remove('show');
+    startOverlay.classList.remove('hidden');
     
     gameSvg.innerHTML = '';
 }
@@ -392,6 +395,9 @@ function startGame() {
     gameState.isPlaying = true;
     gameState.startTime = Date.now();
     
+    // 隐藏开始按钮覆盖层
+    startOverlay.classList.add('hidden');
+    
     const width = gameSvg.clientWidth;
     const height = gameSvg.clientHeight;
     
@@ -480,9 +486,7 @@ function toggleEyeMode() {
 // 事件监听
 resetBtn.addEventListener('click', resetGame);
 eyeModeBtn.addEventListener('click', toggleEyeMode);
+startBtn.addEventListener('click', startGame);
 
-// 页面加载时自动开始游戏
-window.addEventListener('DOMContentLoaded', startGame);
-
-// 初始化
-initGame();
+// 页面加载时初始化游戏
+window.addEventListener('DOMContentLoaded', initGame);

@@ -327,7 +327,7 @@ function handlePolygonClick(number, element) {
         progressEl.textContent = gameState.clickedNumbers.length;
         
         // 检查是否通关
-        if (1 || gameState.clickedNumbers.length === CONFIG.totalNumbers) {
+        if (gameState.clickedNumbers.length === CONFIG.totalNumbers) {
             endGame(true);
         }
     } else {

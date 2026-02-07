@@ -98,7 +98,7 @@ h1 {
 }
 
 .polygon-text {
-    font-size: 22px;
+    font-size: clamp(12px, 2vw, 3vh);
     font-weight: bold;
     fill: #333;
     text-shadow: none;

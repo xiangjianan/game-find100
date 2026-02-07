@@ -56,12 +56,12 @@ h1 {
     position: relative;
     width: 100%;
     max-width: 100vh;
-    max-height: calc(100vh * 9 / 16);
+    max-height: calc(100vh * 10 / 16);
     background: #e0e0e0;
     border-radius: 15px;
     border: 3px solid #ddd;
     overflow: hidden;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
     margin: 0 auto;
 }
 
@@ -98,12 +98,11 @@ h1 {
 }
 
 .polygon-text {
-    font-size: clamp(12px, 2vw, 3vh);
+    font-size: clamp(10px, 1.5vw, 2vh);
     font-weight: bold;
     fill: #333;
     text-shadow: none;
     pointer-events: none;
-    user-select: none;
 }
 
 .polygon.clicked + .polygon-text {

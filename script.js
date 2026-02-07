@@ -128,13 +128,45 @@ function lineIntersection(line1, line2) {
 function generatePolygons(width, height) {
     const polygons = [];
     
-    // 生成随机种子点
+    // 计算期望的每个区域面积
+    const totalArea = width * height;
+    const expectedArea = totalArea / CONFIG.totalNumbers;
+    const minDistance = Math.sqrt(expectedArea) * 0.4; // 最小距离限制
+    
+    // 生成随机种子点，确保点之间有足够距离
     const points = [];
-    for (let i = 0; i < CONFIG.totalNumbers; i++) {
-        points.push({
+    let attempts = 0;
+    const maxAttempts = 1000;
+    
+    while (points.length < CONFIG.totalNumbers && attempts < maxAttempts) {
+        const newPoint = {
             x: Math.random() * width,
             y: Math.random() * height
-        });
+        };
+        
+        // 检查与现有点的最小距离
+        let minDist = Infinity;
+        for (const p of points) {
+            const dist = Math.sqrt(
+                Math.pow(newPoint.x - p.x, 2) +
+                Math.pow(newPoint.y - p.y, 2)
+            );
+            if (dist < minDist) {
+                minDist = dist;
+            }
+        }
+        
+        // 如果距离足够大，则添加该点
+        if (minDist >= minDistance || points.length === 0) {
+            points.push(newPoint);
+        }
+        
+        attempts++;
+    }
+    
+    // 如果尝试次数过多，使用现有点
+    if (points.length < CONFIG.totalNumbers) {
+        console.warn('无法生成足够分散的点，使用现有点');
     }
     
     // 使用网格方法为每个点分配区域

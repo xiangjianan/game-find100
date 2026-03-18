@@ -1,0 +1,48 @@
+:root{
+  --bg:#0f1720;
+  --panel:#0b1220;
+  --shape:#cfcfd3;
+  --accent:#2b8a3e;
+  --wrong:#d64545;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:linear-gradient(180deg,var(--bg),#071017);
+  color:#e6eef6; display:flex; align-items:center; justify-content:center; padding:24px;
+}
+#app{max-width:1100px; width:100%}
+h1{margin:0 0 6px 0; font-size:20px}
+.hint{margin:0 0 12px 0; color:#9fb0c7}
+#board-wrap{background:rgba(255,255,255,0.03); border-radius:8px; padding:10px}
+svg#board{width:100%; height:64vh; display:block}
+
+/* shapes */
+.shape{fill:var(--shape); stroke:#ffffff; stroke-opacity:0.28; stroke-width:2; transition:transform .15s, fill .2s, opacity .25s}
+.shape:hover{transform:translateY(-4px);}
+.group{cursor:pointer}
+.label{font-weight:700; fill:#071017; pointer-events:none}
+.done .shape{fill:var(--accent); opacity:0.95}
+.done .label{fill:#fff}
+.wrong-anim{animation:shake .35s}
+
+@keyframes shake{ 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
+
+#hud{display:flex; align-items:center; gap:12px; margin-top:10px; flex-wrap:wrap}
+#hud > div{background:rgba(255,255,255,0.02); padding:6px 10px; border-radius:6px}
+#next{font-size:16px}
+#score{font-size:16px}
+#timer{font-size:16px}
+#restart{padding:6px 12px; border-radius:6px; border:0; background:#1f6aa3; color:#fff}
+
+#overlay{position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(2,6,23,0.6)}
+#overlay.hidden{display:none}
+.message{background:#0b1220; padding:28px; border-radius:10px; text-align:center; border:1px solid rgba(255,255,255,0.04)}
+.message h2{margin:0 0 12px 0}
+.message button{padding:8px 14px; border-radius:8px; background:var(--accent); border:0; color:#fff}
+
+/* small screens */
+@media (max-width:600px){
+  svg#board{height:56vh}
+}

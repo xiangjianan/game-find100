@@ -42,6 +42,10 @@ cd game-find100
 # 用浏览器打开 index.html 即可
 ```
 
+## 致谢
+
+> 🤖 本项目代码由 AI Agent 实现
+
 ## License
 
 MIT

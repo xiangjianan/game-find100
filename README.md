@@ -1,50 +1,52 @@
-# 🎯 数字大挑战
+# 🎯 Number Challenge
 
-一个有趣的数字点击小游戏，考验你的眼力和反应速度！
+**English** | [简体中文](README.zh-CN.md)
 
-## 游戏介绍
+A fun number-clicking mini game that tests your eyesight and reaction speed!
 
-矩形会被随机切割成多个区域，你需要按数字顺序（1, 2, 3...）依次点击这些区域。全部点对即可通关！
+## About the Game
 
-## 游戏特色
+A rectangle is randomly split into multiple regions, and you need to click them in numerical order (1, 2, 3...). Get them all right to clear the level!
 
-- 🔢 **数字递增挑战** - 从 1 开始，按顺序点击所有数字
-- ⏱️ **计时挑战** - 记录你的通关时间
-- 👁️ **护眼模式** - 一键切换护眼配色
-- 🏆 **智商评级** - 根据表现给出有趣的智商等级
+## Features
 
-## 如何游玩
+- 🔢 **Incremental Number Challenge** - Start from 1 and click all numbers in order
+- ⏱️ **Timed Challenge** - Track your completion time
+- 👁️ **Eye Care Mode** - Switch to an eye-friendly color scheme with one click
+- 🏆 **IQ Rating** - Get a fun IQ rating based on your performance
 
-1. 点击「开始游戏」按钮
-2. 在游戏区域内找到数字 1 并点击
-3. 继续找到并点击 2、3、4... 直到全部点完
-4. 点错了会扣分哦！
+## How to Play
 
-## 在线体验
+1. Click the "Start Game" button
+2. Find the number 1 in the game area and click it
+3. Keep finding and clicking 2, 3, 4... until all numbers are clicked
+4. Wrong clicks cost you points!
 
-👉 [点击这里开始游戏](https://xiangjianan.github.io/game-find100/)
+## Play Online
 
-## 技术栈
+👉 [Click here to start the game](https://xiangjianan.github.io/game-find100/)
 
-- 纯 HTML + CSS + JavaScript
-- SVG 绘制游戏区域
-- 响应式设计，支持移动端
+## Tech Stack
 
-## 本地运行
+- Pure HTML + CSS + JavaScript
+- SVG-drawn game area
+- Responsive design, mobile-friendly
+
+## Run Locally
 
 ```bash
-# 克隆仓库
+# Clone the repository
 git clone https://github.com/xiangjianan/game-find100.git
 
-# 进入目录
+# Enter the directory
 cd game-find100
 
-# 用浏览器打开 index.html 即可
+# Open index.html in your browser
 ```
 
-## 致谢
+## Acknowledgements
 
-> 🤖 本项目代码由 AI Agent 实现
+> 🤖 The code of this project was implemented by an AI Agent
 
 ## License
 
